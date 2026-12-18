@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+Keyplane.html linguist-generated=true
+vendor/** linguist-vendored=true
+Melody96-RGB.json -text
+vendor/Melody96-legacy.json -text

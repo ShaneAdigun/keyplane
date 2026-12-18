@@ -1,0 +1,13 @@
+{
+  "name": "keyplane",
+  "version": "1.1.0",
+  "description": "Offline key tester and USB layer editor for VIA-compatible keyboards",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

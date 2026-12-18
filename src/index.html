@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Keyplane · Keyboard editor</title>
+<style>@@style.css@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<h1><svg viewBox="0 0 36 36" width="37" height="37" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6648db"/><path d="m6 22 12 6 12-6M6 17l12 6 12-6" stroke="white" stroke-width="2.3" stroke-linejoin="round"/><path fill="white" d="M5 12 18 5.5 31 12l-13 6.5z"/></svg>Keyplane</h1>
+<div class="bar"><span class="offline"><i></i>Runs offline</span><button class="quiet" id="guide">Quick guide</button></div>
+</div></header>
+<main class="wrap">
+<section class="panel device">
+<div class="symbol"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.2M8.5 9h.2M12 9h.2M15.5 9h.2M19 9h.2M5 12h.2M8.5 12h.2M12 12h.2M15.5 12h.2M19 12h.2M8 15h8"/></svg></div>
+<div class="grow"><h2 id="product">No keyboard connected</h2><p id="subtitle">Connect over USB to read saved layers. You can test keys now.</p></div>
+<button id="identify">Identify device</button><button id="connect" class="primary">Connect keyboard</button>
+</section>
+<div id="notice" role="status" hidden></div>
+<nav><div class="tabs"><button id="testTab" aria-pressed="true">Key tester</button><button id="editTab" aria-pressed="false">Onboard layers</button></div>
+<select id="size" aria-label="Tester layout"><option value="60">60% · Mini</option><option value="65">65% · Compact</option><option value="75" selected>75% · Compact</option><option value="80">80% · Tenkeyless</option><option value="96">96% · Melody96 RGB</option><option value="100">100% · Full size</option></select>
+<div id="actions" hidden><button id="view">Matrix view</button><button id="backup">Save backup</button><button id="restore">Open backup</button></div>
+</nav>
+<section id="layerTools" hidden>
+<div id="demo">Sample keyboard · Changes here only affect this example.</div>
+<div id="layers"></div>
+<p id="layerNote"></p></section>
+<div class="scroll"><div id="frame"><div id="board"></div></div></div>
+<div id="tester">
+<div class="cards">
+<section class="panel">
+<div class="eyebrow"><i></i>Live input</div>
+<h2 id="signal" aria-live="polite">Press any key</h2>
+<p id="eventCode">You’ll see the last key the browser received.</p>
+</section>
+<section class="panel">
+<div class="bar"><div class="eyebrow">Fn chart</div><button id="export" class="link" disabled>Save chart</button></div>
+<h2 id="combo">Check an Fn combination</h2>
+<p id="instructions">Click a key above, then hold Fn and press that key on your keyboard.</p>
+<div id="capture" hidden><button id="nothing">No signal</button> <button id="cancel">Cancel</button></div>
+<div id="chart"></div>
+</section></div>
+<p class="foot">Fn alone usually stays inside the keyboard. Windows and the browser can also intercept shortcuts.</p>
+</div>
+<section id="editor" class="panel" hidden>
+<div id="editHint">Select a key above to see its binding.</div>
+<div id="settings" hidden>
+<div class="grow"><div class="eyebrow" id="coordinates"></div><h2 id="binding"></h2><p id="detail"></p></div>
+<label>Assign to<select id="assignment"></select></label>
+<button id="apply" class="primary">Review change</button>
+</div>
+<p id="reminder"></p><button id="undo" hidden>Undo last change</button>
+</section>
+<footer><span>Keyplane 1.1 · Local USB editor</span><button id="licenseButton" class="link">Layout credits &amp; license</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="bar"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<template id="help">
+<p><b>1. Check what comes through</b></p>
+<p>Press a key in Key tester. To build an Fn chart, click its printed position first, then press Fn and the physical key together. Only the next signal is added. A shortcut may still trigger a system action. The chart clears on refresh unless downloaded.</p>
+<p><b>2. Find the keyboard</b></p>
+<p>Use current Microsoft Edge or Chrome on Windows with a data cable. Close other keyboard tools. Click Connect keyboard and choose your keyboard. If the list is empty or its name is generic, use Identify device for the Windows USB ID check.</p>
+<p><b>3. Find Fn and edit the right layer</b></p>
+<p>On a supported keyboard, check the model, ports and layout. Layer numbers start at 0. A key marked Fn 3 activates layer 3 while held. Some keyboards use different base layers for Windows and Mac. A down triangle falls through to the next active layer. Hex numbers represent codes the editor cannot name.</p>
+<p>The diagram uses the default key positions for that model. Matrix view shows all electrical positions, including empty slots. If the model or positions disagree with your board, stop and check the ID. Key names use US legends.</p>
+<p><b>4. Keep a backup</b></p>
+<p>Download a backup before editing. Select a position, choose a binding and review the change. Each confirmed edit writes one key and checks it. Undo works during the session. Open a matching backup to restore supported assignments one key at a time. Backups cover keycodes only, excluding macro contents, lighting, and other settings.</p>
+<p>This editor only writes to boards with a compatible VIA dynamic keymap. It cannot unlock manufacturer-specific firmware. It never flashes firmware or installs a driver. No network access is needed.</p>
+</template>
+<template id="windows">
+<p>Choose your keyboard in the browser to see its USB details. No commands will be sent.</p>
+<button class="primary" id="choose">Show USB devices</button>
+<div id="diagnostic"></div>
+<h3>If the keyboard is missing</h3>
+<p>Open <b>Windows PowerShell</b>, paste the read-only command below and press Enter. It lists USB vendor and product IDs for attached keyboards. It omits serial numbers.</p>
+<pre id="command">Get-PnpDevice -PresentOnly -Class Keyboard | ForEach-Object { if ($_.InstanceId -match 'VID_([A-F0-9]{4})&amp;PID_([A-F0-9]{4})') { $Matches[0] } } | Sort-Object -Unique</pre>
+<button id="copyCmd">Copy command</button>
+<p>With several IDs, compare the list with the keyboard unplugged using a mouse and the Windows on-screen keyboard. Share the ID that disappears. You can also find it under Device Manager → Keyboards → Properties → Details → Hardware Ids.</p>
+</template>
+<template id="credits"><p>Keyplane is free software under GNU GPL v3, without warranty. Melody96 RGB wiring and key positions come from YMDK’s 96RGB 1014 and 96RGB_VIA definitions. Other layout data is adapted from the-via/keyboards, by its contributors, revision 9a9b0e35ebf2987eea28e195108d9c30ca495a32. It includes USB identifiers, matrix dimensions, default positions and selected key names. Source and original definitions are included in the project archive.</p><pre>@@license@@</pre></template>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<script type="application/octet-stream" id="catalog">@@database@@</script>
+<script>
+'use strict'
+@@protocol.js@@
+@@layout.js@@
+@@app.js@@
+</script>
+</body></html>

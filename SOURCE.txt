@@ -1,0 +1,29 @@
+Keyplane source
+===============
+Keyplane code and data adaptations are provided under GNU GPL version 3.
+See LICENSE for the full terms and disclaimer of warranty.
+
+The original layout definitions from the-via/keyboards contributors are
+included in vendor/via-keyboards.zip (a ZIP archive) at revision
+9a9b0e35ebf2987eea28e195108d9c30ca495a32.
+https://github.com/the-via/keyboards/tree/9a9b0e35ebf2987eea28e195108d9c30ca495a32
+make.py extracts USB IDs, names, electrical dimensions, default key
+geometry and selected key names, then embeds the compressed catalog
+and the project's readable JavaScript and CSS in Keyplane.html.
+
+Rebuild from this directory with Python 3.10 or newer.
+    python make.py
+
+Tests use Node.js with Playwright and Chromium.
+See README.md for installing Chromium or selecting a local browser.
+    node tests/browser.cjs
+The browser test fulfills the local page request from the built HTML and
+uses a simulated device. It never accesses a real USB keyboard.
+
+Keyplane 1.1 adds two YMDK Melody96 RGB definitions. The wiring and key
+positions come from the manufacturer's public files, included unchanged.
+The download linked by the newer Melody96 Pro RGB manual is 96RGB 1014.json
+for 45D4:6060. This is Melody96-RGB.json here.
+https://drive.google.com/file/d/1PKCwMwoYJRljyO6x40NLQ1lImRGpVlH7/view
+The older 96RGB_VIA.json for 4D54:6060 is vendor/Melody96-legacy.json here.
+https://drive.google.com/file/d/1_m1njo5eOzAwkRwtPQYKFajk1iCF_M6q/view
