@@ -4,7 +4,7 @@ Test keys, chart Fn combinations and edit the saved layers of a compatible USB k
 
 ## Get started on Windows
 
-1. Open [Keyplane.html](Keyplane.html) on GitHub and choose **Download raw file**. Alternatively, use **Code → Download ZIP** and extract it.
+1. [Download Keyplane for Windows](https://github.com/ShaneAdigun/keyplane/raw/refs/heads/main/dist/Keyplane-Windows.zip) and extract the ZIP. You can also open [Keyplane.html](Keyplane.html) on GitHub and choose **Download raw file**.
 2. Open the downloaded HTML file in desktop **Chrome** or **Edge**. Leave the keyboard plugged in over USB.
 3. Choose **Connect keyboard**, select your keyboard and check that the model matches. Choose **Read layers**.
 4. Check the positions against your physical keyboard, then **Save backup** before making changes.
